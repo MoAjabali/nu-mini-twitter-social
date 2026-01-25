@@ -35,7 +35,7 @@ class Path
      */
     public static function views(string $file = ''): string
     {
-        return self::root() . '/app/Views' . ($file ? '/' . $file : '');
+        return self::root() . '/App/Views' . ($file ? '/' . $file : '');
     }
 
     /**
