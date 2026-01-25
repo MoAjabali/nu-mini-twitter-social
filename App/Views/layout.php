@@ -1,8 +1,10 @@
 <?php
 // App/Views/layout.php (Helper functions for layout)
+use App\Core\Path;
 
 function renderHeader($title = 'NuSocial') {
     $isLoggedIn = isset($_SESSION['user_id']);
+    $currentUrl = $_GET['url'] ?? 'home';
     ?>
     <!DOCTYPE html>
     <html lang="en">
@@ -10,7 +12,7 @@ function renderHeader($title = 'NuSocial') {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title><?php echo htmlspecialchars($title); ?></title>
-        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="<?php echo Path::url('css/style.css'); ?>">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </head>
     <body>
@@ -22,10 +24,10 @@ function renderHeader($title = 'NuSocial') {
                     <i class="fa-brands fa-twitter"></i>
                 </div>
                 <nav>
-                    <a href="index.php" class="<?php echo (!isset($_GET['route']) || $_GET['route'] == 'home') ? 'active' : ''; ?>"><i class="fa-solid fa-house"></i> Home</a>
-                    <a href="index.php?route=profile" class="<?php echo (isset($_GET['route']) && $_GET['route'] == 'profile') ? 'active' : ''; ?>"><i class="fa-solid fa-user"></i> Profile</a>
+                    <a href="<?php echo Path::url('home'); ?>" class="<?php echo ($currentUrl == 'home') ? 'active' : ''; ?>"><i class="fa-solid fa-house"></i> Home</a>
+                    <a href="<?php echo Path::url('profile'); ?>" class="<?php echo ($currentUrl == 'profile') ? 'active' : ''; ?>"><i class="fa-solid fa-user"></i> Profile</a>
                 </nav>
-                <a href="index.php?route=logout" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                <a href="<?php echo Path::url('logout'); ?>" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
             </aside>
             <?php endif; ?>
 
@@ -46,7 +48,7 @@ function renderFooter() {
                 if (newContent && newContent !== content) {
                     const form = document.createElement('form');
                     form.method = 'POST';
-                    form.action = 'index.php?route=update_post';
+                    form.action = '<?php echo Path::url('update_post'); ?>';
                     
                     const idInput = document.createElement('input');
                     idInput.type = 'hidden';
