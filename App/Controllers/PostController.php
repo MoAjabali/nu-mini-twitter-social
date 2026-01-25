@@ -1,57 +1,58 @@
 <?php
 namespace App\Controllers;
 
-use App\Models\Post;
+use App\Core\Controller;
+use App\Core\Session;
 
-class PostController {
+class PostController extends Controller {
+    private $postModel;
+
+    public function __construct() {
+        $this->postModel = $this->model('Post');
+    }
+
     public function index() {
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: index.php?route=login');
-            exit;
+        if (!Session::get('user_id')) {
+            $this->redirect('index.php?route=login');
         }
 
-        $userId = $_SESSION['user_id'];
-        $posts = Post::getAll($userId);
-        require 'App/Views/home.php';
+        $userId = Session::get('user_id');
+        $posts = $this->postModel->getAll($userId);
+        $this->view('home', ['posts' => $posts]);
     }
 
     public function store() {
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: index.php?route=login');
-            exit;
+        if (!Session::get('user_id')) {
+            $this->redirect('index.php?route=login');
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $content = $_POST['content'] ?? '';
             if (trim($content) !== '') {
-                Post::create($_SESSION['user_id'], $content);
+                $this->postModel->create(Session::get('user_id'), $content);
             }
         }
-        header('Location: index.php');
-        exit;
+        $this->redirect('index.php');
     }
 
     public function like() {
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: index.php?route=login');
-            exit;
+        if (!Session::get('user_id')) {
+            $this->redirect('index.php?route=login');
         }
 
         $postId = $_GET['id'] ?? 0;
         if ($postId) {
-            Post::toggleLike($_SESSION['user_id'], $postId);
+            $this->postModel->toggleLike(Session::get('user_id'), $postId);
         }
         
         // Redirect back to where they came from
         $referer = $_SERVER['HTTP_REFERER'] ?? 'index.php';
-        header("Location: $referer");
-        exit;
+        $this->redirect($referer);
     }
 
     public function update() {
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: index.php?route=login');
-            exit;
+        if (!Session::get('user_id')) {
+            $this->redirect('index.php?route=login');
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -59,13 +60,12 @@ class PostController {
             $content = $_POST['content'] ?? '';
             
             if ($postId && trim($content) !== '') {
-                Post::update($postId, $_SESSION['user_id'], $content);
+                $this->postModel->update($postId, Session::get('user_id'), $content);
             }
         }
         
         $referer = $_SERVER['HTTP_REFERER'] ?? 'index.php';
-        header("Location: $referer");
-        exit;
+        $this->redirect($referer);
     }
 }
 ?>

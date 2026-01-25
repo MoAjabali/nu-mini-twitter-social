@@ -1,29 +1,35 @@
 <?php
 namespace App\Controllers;
 
-use App\Models\Post;
-use App\Models\User;
+use App\Core\Controller;
+use App\Core\Session;
 
-class ProfileController {
+class ProfileController extends Controller {
+    private $userModel;
+    private $postModel;
+
+    public function __construct() {
+        $this->userModel = $this->model('User');
+        $this->postModel = $this->model('Post');
+    }
+
     public function index() {
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: index.php?route=login');
-            exit;
+        if (!Session::get('user_id')) {
+            $this->redirect('index.php?route=login');
         }
 
-        $currentUserId = $_SESSION['user_id'];
+        $currentUserId = Session::get('user_id');
         // Default to current user if no ID provided
         $profileId = $_GET['user_id'] ?? $currentUserId;
         
-        $user = User::findById($profileId);
+        $user = $this->userModel->findById($profileId);
         if (!$user) {
-            header('Location: index.php');
-            exit;
+            $this->redirect('index.php');
         }
 
-        $posts = Post::getByUserId($profileId, $currentUserId);
+        $posts = $this->postModel->getByUserId($profileId, $currentUserId);
         
-        require 'App/Views/profile.php';
+        $this->view('profile', ['user' => $user, 'posts' => $posts]);
     }
 }
 ?>
