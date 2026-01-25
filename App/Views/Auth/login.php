@@ -1,7 +1,9 @@
 <?php 
-// renderHeader('Login - NuSocial'); 
+use App\Core\Path;
+include Path::views("layout.php");
+
+renderHead('Login - NuSocial'); 
 ?>
-<?php use App\Core\Path; ?>
 
 <div class="auth-container" style="max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #eff3f4; border-radius: 16px;">
     <h2 style="margin-bottom: 20px;">Log in to NuSocial</h2>
@@ -22,5 +24,5 @@
 </div>
 
 <?php 
-// renderFooter(); 
+renderFoot(); 
 ?>

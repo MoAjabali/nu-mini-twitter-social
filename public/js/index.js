@@ -196,3 +196,29 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 100);
     });
 });
+
+function editPost(id, content) {
+    const newContent = prompt("Edit your post:", content);
+    if (newContent && newContent !== content) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        // We will need to ensure Path::url('update_post') is handled or hardcoded if necessary
+        // Since this is a static JS file, we might need to pass the URL or use a relative path
+        form.action = 'update_post'; 
+        
+        const idInput = document.createElement('input');
+        idInput.type = 'hidden';
+        idInput.name = 'id';
+        idInput.value = id;
+        
+        const contentInput = document.createElement('input');
+        contentInput.type = 'hidden';
+        contentInput.name = 'content';
+        contentInput.value = newContent;
+        
+        form.appendChild(idInput);
+        form.appendChild(contentInput);
+        document.body.appendChild(form);
+        form.submit();
+    }
+}

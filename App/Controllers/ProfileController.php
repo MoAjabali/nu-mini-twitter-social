@@ -15,7 +15,7 @@ class ProfileController extends Controller {
 
     public function index() {
         if (!Session::get('user_id')) {
-            $this->redirect('index.php?route=login');
+            $this->redirect('/login');
         }
 
         $currentUserId = Session::get('user_id');
@@ -24,7 +24,7 @@ class ProfileController extends Controller {
         
         $user = $this->userModel->findById($profileId);
         if (!$user) {
-            $this->redirect('index.php');
+            $this->redirect('/');
         }
 
         $posts = $this->postModel->getByUserId($profileId, $currentUserId);

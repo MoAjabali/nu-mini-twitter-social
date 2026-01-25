@@ -1,7 +1,8 @@
 <?php 
-    // renderHeader('Sign Up - NuSocial'); 
+use App\Core\Path;
+include Path::views("layout.php");
+renderHead('Sign Up - NuSocial'); 
 ?>
-<?php use App\Core\Path; ?>
 
 <div class="auth-container" style="max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #eff3f4; border-radius: 16px;">
     <h2 style="margin-bottom: 20px;">Create your account</h2>
@@ -22,5 +23,5 @@
 </div>
 
 <?php 
-    // renderFooter(); 
+renderFoot(); 
 ?>

@@ -1,7 +1,9 @@
 <?php 
-    // renderHeader('Home'); 
+use App\Core\Path;
+    include Path::views("layout.php");
+    renderHead('Home'); 
+    renderSide();
 ?>
-<?php use App\Core\Path; ?>
 
 <header class="feed-header">
     <h2>Home</h2>
@@ -54,5 +56,5 @@
 </div>
 
 <?php 
-// renderFooter(); 
+renderFoot(); 
 ?>

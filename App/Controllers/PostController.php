@@ -13,7 +13,7 @@ class PostController extends Controller {
 
     public function index() {
         if (!Session::get('user_id')) {
-            $this->redirect('index.php?route=login');
+            $this->redirect('/login');
         }
 
         $userId = Session::get('user_id');
@@ -37,7 +37,7 @@ class PostController extends Controller {
 
     public function like() {
         if (!Session::get('user_id')) {
-            $this->redirect('index.php?route=login');
+            $this->redirect('/login');
         }
 
         $postId = $_GET['id'] ?? 0;
@@ -52,7 +52,7 @@ class PostController extends Controller {
 
     public function update() {
         if (!Session::get('user_id')) {
-            $this->redirect('index.php?route=login');
+            $this->redirect('/login');
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {

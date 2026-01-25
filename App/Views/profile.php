@@ -1,11 +1,13 @@
 <?php 
-    // renderHeader($user->username . ' - Profile'); 
-    ?>
-<?php use App\Core\Path; ?>
+use App\Core\Path;
+include Path::views("layout.php");
+renderHead($user->username . ' - Profile'); 
+renderSide();
+?>
 
 <header class="feed-header">
     <div style="display: flex; align-items: center; gap: 15px;">
-        <a href="<?php echo Path::url('home'); ?>" style="color: inherit;"><i class="fa-solid fa-arrow-left"></i></a>
+        <a href="<?php echo Path::url('/'); ?>" style="color: inherit;"><i class="fa-solid fa-arrow-left"></i></a>
         <div>
             <h2 style="margin: 0;"><?php echo htmlspecialchars($user->username); ?></h2>
             <div style="font-size: 13px; color: #536471;"><?php echo count($posts); ?> Tweets</div>
@@ -55,5 +57,5 @@
 </div>
 
 <?php 
-    // renderFooter(); 
+renderFoot(); 
 ?>

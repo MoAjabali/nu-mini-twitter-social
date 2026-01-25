@@ -21,7 +21,7 @@ class AuthController extends Controller {
             if ($user) {
                 Session::set('user_id', $user->id);
                 Session::set('username', $user->username);
-                $this->redirect('index.php');
+                $this->redirect('/');
             } else {
                 $error = "Invalid credentials";
                 $this->view('Auth/login', ['error' => $error]);
@@ -52,7 +52,7 @@ class AuthController extends Controller {
             ];
 
             if ($this->userModel->create($data)) {
-                $this->redirect('index.php?route=login');
+                $this->redirect('/login');
             } else {
                 $error = "Username or email already taken";
                 $this->view('Auth/register', ['error' => $error]);
@@ -64,7 +64,7 @@ class AuthController extends Controller {
 
     public function logout() {
         Session::destroy();
-        $this->redirect('index.php?route=login');
+        $this->redirect('/login');
     }
 }
 ?>
