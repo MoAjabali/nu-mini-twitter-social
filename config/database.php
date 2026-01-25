@@ -9,7 +9,7 @@
 return [
     'driver'   => 'mysql',
     'host'     => 'localhost',
-    'database' => 'mvc_project',
+    'database' => 'nu_social',
     'username' => 'root',
     'password' => '',
     'charset'  => 'utf8mb4',
