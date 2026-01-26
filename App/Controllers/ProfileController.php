@@ -29,7 +29,9 @@ class ProfileController extends Controller {
 
         $posts = $this->postModel->getByUserId($profileId, $currentUserId);
         
-        $this->view('profile', ['user' => $user, 'posts' => $posts]);
+        $this->view('profile/profile', ['user' => $user, 'posts' => $posts]);
+    }
+
     }
 }
 ?>
