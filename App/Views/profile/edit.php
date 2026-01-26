@@ -74,6 +74,11 @@ renderSide();
                     <input type="password" name="password" placeholder="••••••••" 
                         class="w-full px-5 py-4 bg-white/50 border border-white/30 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white transition-all duration-300">
                 </div>
+                <div class="space-y-1">
+                    <label class="text-sm font-semibold text-gray-600 ml-2">Old Password</label>
+                    <input type="password" name="old_password" placeholder="••••••••" 
+                        class="w-full px-5 py-4 bg-white/50 border border-white/30 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white transition-all duration-300">
+                </div>
             </div>
 
             <div class="flex justify-end pt-6">

@@ -64,6 +64,7 @@ class ProfileController extends Controller {
             // Handle Password if provided
             if (!empty($_POST['password'])) {
                 $data['password'] = $_POST['password'];
+
             } else {
                 $data['password'] = null;
             }
@@ -112,13 +113,16 @@ class ProfileController extends Controller {
                     $error[-1] = "Password must be at least 8 characters";
                 }
                 if (!preg_match('/[A-Z]/', $data['password'])) {
-                    $error = "Password must contain at least one uppercase letter";
+                    $error[-1] = "Password must contain at least one uppercase letter";
                 }
                 if (!preg_match('/[a-z]/', $data['password'])) {
-                    $error = "Password must contain at least one lowercase letter";
+                    $error[-1] = "Password must contain at least one lowercase letter";
                 }
                 if (!preg_match('/[0-9]/', $data['password'])) {
-                    $error = "Password must contain at least one number";
+                    $error[-1] = "Password must contain at least one number";
+                }
+                if (!$this->userModel->passwordVerify($_POST['old_password'], $currentUserId)) {
+                    $error[-1] = "Old password is incorrect";
                 }
             }
 

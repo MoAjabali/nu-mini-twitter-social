@@ -161,6 +161,15 @@ class User
         $stmt->setFetchMode(PDO::FETCH_CLASS, get_class($this));
         return $stmt->fetch();
     }
+    public function passwordVerify($old_password, $Id) {
+        $sql = "SELECT password FROM users WHERE id = :id LIMIT 1";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['id' => $Id]);
+        
+        $stmt->setFetchMode(PDO::FETCH_CLASS, get_class($this));
+        $user = $stmt->fetch(); 
+        return password_verify($old_password, $user->password) ? true : false;
+    }
     /**
      * تحديث بيانات المستخدم
      * @param int $id
