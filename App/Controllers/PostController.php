@@ -70,5 +70,21 @@ class PostController extends Controller {
         $referer = $_SERVER['HTTP_REFERER'] ?? 'index.php';
         $this->redirect($referer);
     }
+
+    public function delete() {
+        if (!Session::get('user_id')) {
+            $this->redirect('/login');
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $postId = $_POST['id'] ?? 0;
+            if ($postId) {
+                $this->postModel->delete($postId, Session::get('user_id'));
+            }
+        }
+        
+        $referer = $_SERVER['HTTP_REFERER'] ?? 'index.php';
+        $this->redirect($referer);
+    }
 }
 ?>

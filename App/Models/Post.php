@@ -70,6 +70,20 @@ class Post {
         return $stmt->execute([$content, $postId]);
     }
 
+    public function delete($postId, $userId) {
+        // Check ownership
+        $stmt = $this->db->prepare("SELECT user_id FROM posts WHERE id = ?");
+        $stmt->execute([$postId]);
+        $post = $stmt->fetch();
+
+        if (!$post || $post->user_id != $userId) {
+            return false;
+        }
+
+        $stmt = $this->db->prepare("DELETE FROM posts WHERE id = ?");
+        return $stmt->execute([$postId]);
+    }
+
     public function toggleLike($userId, $postId) {
         $stmt = $this->db->prepare("SELECT * FROM likes WHERE user_id = ? AND post_id = ?");
         $stmt->execute([$userId, $postId]);
