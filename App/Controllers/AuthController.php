@@ -12,6 +12,9 @@ class AuthController extends Controller {
     }
 
     public function login() {
+        if (Session::get('user_id')) {
+            $this->redirect('/');
+        }
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $username = $_POST['username'] ?? '';
             $password = $_POST['password'] ?? '';
@@ -32,6 +35,9 @@ class AuthController extends Controller {
     }
 
     public function register() {
+        if (Session::get('user_id')) {
+            $this->redirect('/');
+        }
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $username = $_POST['username'] ?? '';
             $password = $_POST['password'] ?? '';
