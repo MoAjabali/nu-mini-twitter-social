@@ -144,7 +144,18 @@ renderSide();
                                         <button onclick="editPost(<?php echo $post->id; ?>, '<?php echo addslashes(htmlspecialchars($post->content)); ?>')" 
                                             class="flex items-center space-x-2 px-4 py-2 rounded-xl text-primary-600 hover:bg-primary-50 transition-colors font-semibold text-sm">
                                             <i class="fa-regular fa-pen-to-square"></i>
-                                            <span>Edit Post</span>
+                                            <span>Edit </span>
+                                        </button>
+                                    </div>
+                                <?php endif; ?>
+                                <?php if ($post->user_id == $_SESSION['user_id']): ?>
+                                    <div class=" border-t border-white/20 flex justify-end">
+                                        <button 
+                                            onclick="deletePost(<?php echo $post->id; ?>)" 
+                                            class="flex items-center space-x-2 px-4 py-2 rounded-xl text-red-600 hover:bg-red-50 transition-colors font-semibold text-sm"
+                                        >
+                                            <i class="fa-regular fa-trash-can"></i>
+                                            <span>Delete</span>
                                         </button>
                                     </div>
                                 <?php endif; ?>
