@@ -49,7 +49,7 @@ renderSide();
     <?php if (empty($posts)): ?>
         <div class="glass rounded-3xl p-12 text-center text-gray-500">
             <div class="text-5xl mb-4 text-gray-300">
-                <i class="fa-solid fa-feather-pointed"></i>
+                <i class="fa-solid fa-hashtag"></i>
             </div>
             <p class="text-xl font-medium">No posts yet. Be the first to share something!</p>
         </div>
