@@ -1,27 +1,33 @@
 <?php
 namespace App\Controllers;
 
-use App\Models\User;
+use App\Core\Controller;
+use App\Core\Session;
 
-class AuthController {
+class AuthController extends Controller {
+    private $userModel;
+
+    public function __construct() {
+        $this->userModel = $this->model('User');
+    }
+
     public function login() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $username = $_POST['username'] ?? '';
             $password = $_POST['password'] ?? '';
             
-            $user = User::login($username, $password);
+            $user = $this->userModel->validateLogin($username, $password);
             
             if ($user) {
-                $_SESSION['user_id'] = $user['id'];
-                $_SESSION['username'] = $user['username'];
-                header('Location: index.php');
-                exit;
+                Session::set('user_id', $user->id);
+                Session::set('username', $user->username);
+                $this->redirect('/');
             } else {
                 $error = "Invalid credentials";
-                require 'App/Views/Auth/login.php';
+                $this->view('Auth/login', ['error' => $error]);
             }
         } else {
-            require 'App/Views/Auth/login.php';
+            $this->view('Auth/login');
         }
     }
 
@@ -29,29 +35,36 @@ class AuthController {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $username = $_POST['username'] ?? '';
             $password = $_POST['password'] ?? '';
+            $email = $_POST['email'] ?? '';
+            $fullName = $_POST['full_name'] ?? '';
             
             if (strlen($username) < 3 || strlen($password) < 6) {
                 $error = "Username must be 3+ chars, password 6+ chars";
-                require 'App/Views/Auth/register.php';
+                $this->view('Auth/register', ['error' => $error]);
                 return;
             }
 
-            if (User::register($username, $password)) {
-                header('Location: index.php?route=login');
-                exit;
+            $data = [
+                'username' => $username,
+                'password' => $password,
+                'email' => $email,
+                'full_name' => $fullName
+            ];
+
+            if ($this->userModel->create($data)) {
+                $this->redirect('/login');
             } else {
-                $error = "Username already taken";
-                require 'App/Views/Auth/register.php';
+                $error = "Username or email already taken";
+                $this->view('Auth/register', ['error' => $error]);
             }
         } else {
-            require 'App/Views/Auth/register.php';
+            $this->view('Auth/register');
         }
     }
 
     public function logout() {
-        session_destroy();
-        header('Location: index.php?route=login');
-        exit;
+        Session::destroy();
+        $this->redirect('/login');
     }
 }
 ?>

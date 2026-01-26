@@ -1,40 +1,54 @@
-# NuSocial (MVC Version)
+# NuSocial - Professional PHP MVC Social Media
 
-A simple social media application built with PHP using a custom MVC architecture, Namespaces, and no external frameworks.
+NuSocial is a mini-Twitter social media platform built using a professional PHP MVC (Model-View-Controller) architecture. It features a clean separation of concerns, advanced routing, and a robust core system.
 
-## Requirements
-- PHP 7.4 or higher
-- MySQL / MariaDB
-- Apache Web Server (with `mod_rewrite` enabled)
+## 🚀 Features
 
-## Installation
+- **Authentication**: Secure login and registration system with password hashing.
+- **Feed**: Real-time post display with user interactions.
+- **Posting**: Create and share thoughts with the community.
+- **Interactions**: Like/Unlike posts.
+- **Profiles**: Dedicated user profiles showing user-specific posts and information.
+- **Clean URLs**: SEO-friendly and readable URLs (e.g., `/login`, `/profile?user_id=1`).
 
-1.  **Clone/Download** the project to your web server directory (e.g., `htdocs/nu-social`).
+## 📁 Project Structure
 
-2.  **Database Setup**:
-    - Make sure your MySQL server is running.
-    - Open `App/Models/Database.php` and check the credentials (default: `root`, no password).
-    - Run the setup script from the terminal:
-      ```bash
-      php set_database.php
-      php seed_database.php
-      ```
+```text
+nu-social/
+├── App/                # Application Core
+│   ├── Controllers/    # Request Handlers
+│   ├── Models/         # Data Logic & DB Interactions
+│   ├── Views/          # UI Templates (HTML/PHP)
+│   ├── Core/           # Framework Core (Router, App, Controller, etc.)
+│   └── Database/       # DB Connection & Migration Scripts
+├── config/             # Configuration Files (App, Database)
+├── public/             # Public Entry Point & Assets
+│   ├── index.php       # Single Entry Point
+│   ├── css/            # Stylesheets
+│   └── js/             # Client-side Scripts
+├── routes/             # Route Definitions (web.php, api.php)
+└── .htaccess           # Root redirection to public/
+```
 
-3.  **Web Server Configuration**:
-    - Ensure your web server points to the project root.
-    - The `.htaccess` files protect the `App/` directory.
-    - All requests are routed through `index.php`.
+## 🛠️ Setup & Installation
 
-## Directory Structure
-- `App/`
-    - `Controllers/`: Handle page logic (e.g., `AuthController`, `PostController`).
-    - `Models/`: Database interactions (e.g., `User`, `Post`).
-    - `Views/`: HTML templates.
-- `public/`: (Optional) Static assets like CSS/JS.
-- `index.php`: Main entry point and router.
-- `autoload.php`: Custom class autoloader.
+1. **Database Setup**:
+   - Ensure you have a MySQL server running (e.g., via XAMPP).
+   - Configure your database credentials in `config/database.php`.
+   - Run the setup script: `php App/Database/set_database.php`.
+   - (Optional) Seed the database with sample data: `php App/Database/seed_database.php`.
 
-## Usage
-- Navigate to `http://localhost/nu-social/` (or your configured URL).
-- Register a new account or login with seeded credentials (e.g., `ahmed` / `password123`).
-- Post updates, like posts, and view your profile.
+2. **Web Server**:
+   - Point your web server to the project root.
+   - Ensure `mod_rewrite` is enabled in Apache.
+
+## 🏗️ Architecture Highlights
+
+- **Single Entry Point**: All requests are funneled through `public/index.php` for centralized processing.
+- **Advanced Routing**: A custom `Router` class handles URL mapping to controllers and methods.
+- **Singleton Pattern**: The database connection uses a Singleton pattern to ensure a single connection throughout the request lifecycle.
+- **Base Controller**: All controllers extend a base `Controller` providing helper methods for rendering views and redirection.
+- **Path Helper**: Centralized management of URLs and file paths to ensure consistency across environments.
+
+---
+Built with ❤️ for professional PHP development.
