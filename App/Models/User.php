@@ -152,7 +152,15 @@ class User
         
         return null;
     }
-
+    public function getProfileImg($id)
+    {
+        $sql = "SELECT profile_image FROM users WHERE id = :id LIMIT 1";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['id' => $id]);
+        
+        $stmt->setFetchMode(PDO::FETCH_CLASS, get_class($this));
+        return $stmt->fetch();
+    }
     /**
      * تحديث بيانات المستخدم
      * @param int $id
