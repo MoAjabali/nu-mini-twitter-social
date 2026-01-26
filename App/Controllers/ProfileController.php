@@ -74,16 +74,16 @@ class ProfileController extends Controller {
             # Username validation
             if (!is_null($data['username'])) {
                 if(strlen($data['username']) < 4)
-                    $error[-1] = "Username must be at least 4 characters";
+                    $error[] = "Username must be at least 4 characters";
                 if(!preg_match('/^[a-zA-Z0-9_]+$/', $data['username']))
-                    $error[-1] = "Username can only contain letters, numbers, and underscores";
+                    $error[] = "Username can only contain letters, numbers, and underscores";
                 $data['username'] = htmlspecialchars(trim($data['username']), ENT_QUOTES, 'UTF-8');
             }
 
             # Email validation
             if (!is_null($data['email'])) {
                 if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-                    $error[-1] = "Please enter a valid email address";
+                    $error[] = "Please enter a valid email address";
                 }
                 $data['email'] = htmlspecialchars(trim($data['email']), ENT_QUOTES, 'UTF-8');
             }
@@ -91,10 +91,10 @@ class ProfileController extends Controller {
             # full Name validation
             if (!is_null($data["full_name"])) {
                 if (strlen($data["full_name"]) < 4) {
-                    $error[-1] = "Full name must be at least 4 characters";
+                    $error[] = "Full name must be at least 4 characters";
                 }
                 if (!preg_match('/^[a-zA-Z\s\-\'\.]+$/', $data["full_name"])) {
-                    $error[-1] = "Full name can only contain letters, spaces, hyphens, apostrophes, and dots";
+                    $error[] = "Full name can only contain letters, spaces, hyphens, apostrophes, and dots";
                 }
                 $data["full_name"] = htmlspecialchars(trim($data["full_name"]), ENT_QUOTES, 'UTF-8');
             }
@@ -102,7 +102,7 @@ class ProfileController extends Controller {
             # Bio validation
             if(!is_null($data['bio']) && !empty($data['bio'])){
                 if (!preg_match('/^[a-zA-Z\s\-\'\.]+$/', $data['bio'])) {
-                    $error[-1] = "bio can only contain letters, spaces, hyphens, apostrophes, and dots";
+                    $error[] = "bio can only contain letters, spaces, hyphens, apostrophes, and dots";
                 }
                 $data['bio'] = htmlspecialchars(trim($data['bio']), ENT_QUOTES, 'UTF-8');
             }
@@ -110,19 +110,19 @@ class ProfileController extends Controller {
             # password validation
             if(!is_null($data['password'])){
                 if (strlen($data['password']) < 8) {
-                    $error[-1] = "Password must be at least 8 characters";
+                    $error[] = "Password must be at least 8 characters";
                 }
                 if (!preg_match('/[A-Z]/', $data['password'])) {
-                    $error[-1] = "Password must contain at least one uppercase letter";
+                    $error[] = "Password must contain at least one uppercase letter";
                 }
                 if (!preg_match('/[a-z]/', $data['password'])) {
-                    $error[-1] = "Password must contain at least one lowercase letter";
+                    $error[] = "Password must contain at least one lowercase letter";
                 }
                 if (!preg_match('/[0-9]/', $data['password'])) {
-                    $error[-1] = "Password must contain at least one number";
+                    $error[] = "Password must contain at least one number";
                 }
                 if (!$this->userModel->passwordVerify($_POST['old_password'], $currentUserId)) {
-                    $error[-1] = "Old password is incorrect";
+                    $error[] = "Old password is incorrect";
                 }
             }
 
