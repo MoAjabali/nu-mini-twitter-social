@@ -40,6 +40,16 @@ class User
     public $full_name;
 
     /**
+     * @var string صورة الملف الشخصي
+     */
+    public $profile_image;
+
+    /**
+     * @var string السيرة الذاتية
+     */
+    public $bio;
+
+    /**
      * @var string تاريخ الإنشاء
      */
     public $created_at;
@@ -164,6 +174,8 @@ class User
                 email = COALESCE(:email, email),
                 password = COALESCE(:password, password),
                 full_name = COALESCE(:full_name, full_name),
+                profile_image = COALESCE(:profile_image, profile_image),
+                bio = COALESCE(:bio, bio),
                 updated_at = :updated_at
                 WHERE id = :id";
         

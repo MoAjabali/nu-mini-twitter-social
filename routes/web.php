@@ -19,5 +19,7 @@ $router->post('update_post', 'PostController@update');
 
 // Profile Routes
 $router->get('profile', 'ProfileController@index');
+$router->get('profile/edit', 'ProfileController@edit');
+$router->post('profile/update', 'ProfileController@update');
 
 return $router;
