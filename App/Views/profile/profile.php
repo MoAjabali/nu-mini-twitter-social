@@ -11,7 +11,7 @@ renderSide();
             <i class="fa-solid fa-arrow-left"></i>
         </a>
         <div>
-            <h2 class="text-xl font-bold text-gray-800"><?php echo htmlspecialchars($user->username); ?></h2>
+            <h2 class="text-xl font-bold text-gray-800"><?php echo htmlspecialchars($user->full_name); ?></h2>
             <div class="text-sm text-gray-500 font-medium"><?php echo count($posts); ?> Posts</div>
         </div>
     </div>
@@ -29,20 +29,30 @@ renderSide();
             <div class="relative flex justify-between items-end -mt-16 mb-6">
                 <div class="w-32 h-32 bg-white p-1 rounded-[2.5rem] shadow-xl">
                     <div class="w-full h-full bg-gray-100 rounded-[2.2rem] flex items-center justify-center text-gray-400 overflow-hidden">
-                        <i class="fa-solid fa-user text-6xl"></i>
+                        <?php if ($user->profile_image): ?>
+                            <img src="<?php echo Path::url($user->profile_image); ?>" class="w-full h-full object-cover">
+                        <?php else: ?>
+                            <i class="fa-solid fa-user text-6xl"></i>
+                        <?php endif; ?>
                     </div>
                 </div>
                 <?php if ($user->id == $_SESSION['user_id']): ?>
-                    <button class="px-6 py-2.5 glass border-primary-200 text-primary-600 font-bold rounded-2xl hover:bg-primary-500 hover:text-white transition-all duration-300 shadow-sm">
+                    <a href="<?php echo Path::url('profile/edit'); ?>" class="px-6 py-2.5 glass border-primary-200 text-primary-600 font-bold rounded-2xl hover:bg-primary-500 hover:text-white transition-all duration-300 shadow-sm">
                         Edit profile
-                    </button>
+                    </a>
                 <?php endif; ?>
             </div>
             
             <div class="space-y-1">
-                <h1 class="text-3xl font-bold text-gray-800"><?php echo htmlspecialchars($user->username); ?></h1>
+                <h1 class="text-3xl font-bold text-gray-800"><?php echo htmlspecialchars($user->full_name); ?></h1>
                 <div class="text-gray-500 font-medium">@<?php echo htmlspecialchars($user->username); ?></div>
             </div>
+
+            <?php if ($user->bio): ?>
+                <div class="mt-4 text-gray-700 leading-relaxed font-medium">
+                    <?php echo nl2br(htmlspecialchars($user->bio)); ?>
+                </div>
+            <?php endif; ?>
             
             <div class="mt-6 flex flex-wrap gap-4 text-gray-500 font-medium">
                 <div class="flex items-center space-x-2">
@@ -51,7 +61,7 @@ renderSide();
                 </div>
                 <div class="flex items-center space-x-2">
                     <i class="fa-solid fa-link text-primary-400"></i>
-                    <a href="https://nusocial.com/<?=htmlspecialchars($user->username);?>" class="text-primary-500 hover:underline">nusocial.com/<?php echo htmlspecialchars($user->username); ?></a>
+                    <a href="/profile?user_id=<?=htmlspecialchars($user->id);?>" class="text-primary-500 hover:underline">localhost/profile?user_id=<?php echo htmlspecialchars($user->id); ?></a>
                 </div>
             </div>
             

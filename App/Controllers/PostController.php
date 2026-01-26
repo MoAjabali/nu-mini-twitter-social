@@ -6,9 +6,11 @@ use App\Core\Session;
 
 class PostController extends Controller {
     private $postModel;
+    private $userModel;
 
     public function __construct() {
         $this->postModel = $this->model('Post');
+        $this->userModel = $this->model('User');
     }
 
     public function index() {
@@ -17,8 +19,9 @@ class PostController extends Controller {
         }
 
         $userId = Session::get('user_id');
+        $user_profile = $this->userModel->getProfileImg($userId);
         $posts = $this->postModel->getAll($userId);
-        $this->view('home', ['posts' => $posts]);
+        $this->view('home', ['posts' => $posts,'user_profile'=>$user_profile]);
     }
 
     public function store() {

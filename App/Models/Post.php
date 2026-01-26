@@ -19,6 +19,7 @@ class Post {
                 p.content, 
                 p.created_at, 
                 u.username,
+                u.profile_image,
                 (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id) as likes_count,
                 (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id AND l.user_id = ?) as liked_by_me
             FROM posts p

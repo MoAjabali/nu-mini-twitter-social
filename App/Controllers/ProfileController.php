@@ -29,7 +29,138 @@ class ProfileController extends Controller {
 
         $posts = $this->postModel->getByUserId($profileId, $currentUserId);
         
-        $this->view('profile', ['user' => $user, 'posts' => $posts]);
+        $this->view('profile/profile', ['user' => $user, 'posts' => $posts]);
+    }
+
+    public function edit() {
+        if (!Session::get('user_id')) {
+            $this->redirect('/login');
+        }
+
+        $currentUserId = Session::get('user_id');
+        $user = $this->userModel->findById($currentUserId);
+        
+        if (!$user) {
+            $this->redirect('/');
+        }
+        $this->view('profile/edit', ['user' => $user]);
+    }
+
+    public function update() {
+        if (!Session::get('user_id')) {
+            $this->redirect('/login');
+        }
+
+        $currentUserId = Session::get('user_id');
+        
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $data = [
+                'username' => $_POST['username'] ?? null,
+                'email' => $_POST['email'] ?? null,
+                'full_name' => $_POST['full_name'] ?? null,
+                'bio' => $_POST['bio'] ?? '',
+            ];
+
+            // Handle Password if provided
+            if (!empty($_POST['password'])) {
+                $data['password'] = $_POST['password'];
+
+            } else {
+                $data['password'] = null;
+            }
+
+            // validation
+            $error = [];
+            # Username validation
+            if (!is_null($data['username'])) {
+                if(strlen($data['username']) < 4)
+                    $error[-1] = "Username must be at least 4 characters";
+                if(!preg_match('/^[a-zA-Z0-9_]+$/', $data['username']))
+                    $error[-1] = "Username can only contain letters, numbers, and underscores";
+                $data['username'] = htmlspecialchars(trim($data['username']), ENT_QUOTES, 'UTF-8');
+            }
+
+            # Email validation
+            if (!is_null($data['email'])) {
+                if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+                    $error[-1] = "Please enter a valid email address";
+                }
+                $data['email'] = htmlspecialchars(trim($data['email']), ENT_QUOTES, 'UTF-8');
+            }
+
+            # full Name validation
+            if (!is_null($data["full_name"])) {
+                if (strlen($data["full_name"]) < 4) {
+                    $error[-1] = "Full name must be at least 4 characters";
+                }
+                if (!preg_match('/^[a-zA-Z\s\-\'\.]+$/', $data["full_name"])) {
+                    $error[-1] = "Full name can only contain letters, spaces, hyphens, apostrophes, and dots";
+                }
+                $data["full_name"] = htmlspecialchars(trim($data["full_name"]), ENT_QUOTES, 'UTF-8');
+            }
+
+            # Bio validation
+            if(!is_null($data['bio']) && !empty($data['bio'])){
+                if (!preg_match('/^[a-zA-Z\s\-\'\.]+$/', $data['bio'])) {
+                    $error[-1] = "bio can only contain letters, spaces, hyphens, apostrophes, and dots";
+                }
+                $data['bio'] = htmlspecialchars(trim($data['bio']), ENT_QUOTES, 'UTF-8');
+            }
+
+            # password validation
+            if(!is_null($data['password'])){
+                if (strlen($data['password']) < 8) {
+                    $error[-1] = "Password must be at least 8 characters";
+                }
+                if (!preg_match('/[A-Z]/', $data['password'])) {
+                    $error[-1] = "Password must contain at least one uppercase letter";
+                }
+                if (!preg_match('/[a-z]/', $data['password'])) {
+                    $error[-1] = "Password must contain at least one lowercase letter";
+                }
+                if (!preg_match('/[0-9]/', $data['password'])) {
+                    $error[-1] = "Password must contain at least one number";
+                }
+                if (!$this->userModel->passwordVerify($_POST['old_password'], $currentUserId)) {
+                    $error[-1] = "Old password is incorrect";
+                }
+            }
+
+            
+
+
+            // Handle Profile Image Upload
+            if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
+                $uploadDir = 'uploads/profiles/';
+                if (!is_dir($uploadDir)) {
+                    mkdir($uploadDir, 0777, true);
+                }
+
+                $fileExtension = pathinfo($_FILES['profile_image']['name'], PATHINFO_EXTENSION);
+                $fileName = 'profile_' . $currentUserId . '_' . time() . '.' . $fileExtension;
+                $targetPath = $uploadDir . $fileName;
+
+                if (move_uploaded_file($_FILES['profile_image']['tmp_name'], $targetPath)) {
+                    $data['profile_image'] = $targetPath;
+                }
+            } else {
+                $data['profile_image'] = null;
+            }
+
+            # Show Errors
+            if($error){
+                $user = $this->userModel->findById($currentUserId);
+                $this->view('profile/edit', ['user' => $user, 'error' => $error]);
+                return;
+            }
+
+            if ($this->userModel->update($currentUserId, $data)) {
+                $this->redirect('/profile');
+            } else {
+                $user = $this->userModel->findById($currentUserId);
+                $this->view('profile/edit', ['user' => $user, 'error' => 'Failed to update profile.']);
+            }
+        }
     }
 }
 ?>

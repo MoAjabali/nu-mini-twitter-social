@@ -3,3 +3,6 @@
 
 # Temporary Folder I used
 /api_mvc-main
+
+# uploads Img
+public/uploads/

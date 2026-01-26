@@ -40,6 +40,16 @@ class User
     public $full_name;
 
     /**
+     * @var string صورة الملف الشخصي
+     */
+    public $profile_image;
+
+    /**
+     * @var string السيرة الذاتية
+     */
+    public $bio;
+
+    /**
      * @var string تاريخ الإنشاء
      */
     public $created_at;
@@ -142,7 +152,24 @@ class User
         
         return null;
     }
-
+    public function getProfileImg($id)
+    {
+        $sql = "SELECT profile_image FROM users WHERE id = :id LIMIT 1";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['id' => $id]);
+        
+        $stmt->setFetchMode(PDO::FETCH_CLASS, get_class($this));
+        return $stmt->fetch();
+    }
+    public function passwordVerify($old_password, $Id) {
+        $sql = "SELECT password FROM users WHERE id = :id LIMIT 1";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['id' => $Id]);
+        
+        $stmt->setFetchMode(PDO::FETCH_CLASS, get_class($this));
+        $user = $stmt->fetch(); 
+        return password_verify($old_password, $user->password) ? true : false;
+    }
     /**
      * تحديث بيانات المستخدم
      * @param int $id
@@ -164,6 +191,8 @@ class User
                 email = COALESCE(:email, email),
                 password = COALESCE(:password, password),
                 full_name = COALESCE(:full_name, full_name),
+                profile_image = COALESCE(:profile_image, profile_image),
+                bio = COALESCE(:bio, bio),
                 updated_at = :updated_at
                 WHERE id = :id";
         

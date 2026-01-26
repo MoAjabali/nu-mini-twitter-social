@@ -1,7 +1,7 @@
 <?php 
 use App\Core\Path;
 include Path::views("layout.php");
-renderHead('Home'); 
+renderHead('Home');
 renderSide();
 ?>
 
@@ -21,7 +21,11 @@ renderSide();
         <form action="<?php echo Path::url('store_post'); ?>" method="POST" class="flex space-x-4">
             <div class="flex-shrink-0">
                 <div class="w-14 h-14 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-primary-500/20">
-                    <i class="fa-solid fa-user text-2xl"></i>
+                    <?php if ($user_profile->profile_image): ?>
+                            <img src="<?php echo Path::url($user_profile->profile_image); ?>" class="rounded-2xl w-full h-full object-cover">
+                        <?php else: ?>
+                            <i class="fa-solid fa-user text-2xl"></i>
+                        <?php endif; ?>
                 </div>
             </div>
             <div class="flex-1">
@@ -59,7 +63,11 @@ renderSide();
                 <div class="flex space-x-4">
                     <div class="flex-shrink-0">
                         <div class="w-12 h-12 bg-gray-100 rounded-2xl flex items-center justify-center text-gray-400 group-hover:bg-primary-100 group-hover:text-primary-500 transition-colors">
-                            <i class="fa-solid fa-user text-xl"></i>
+                            <?php if ($post->profile_image): ?>
+                                <img src="<?php echo Path::url($post->profile_image); ?>" class="rounded-2xl w-full h-full object-cover">
+                            <?php else: ?>
+                                <i class="fa-solid fa-user text-xl"></i>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <div class="flex-1">
