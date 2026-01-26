@@ -61,7 +61,7 @@ renderSide();
                 </div>
                 <div class="flex items-center space-x-2">
                     <i class="fa-solid fa-link text-primary-400"></i>
-                    <a href="https://nusocial.com/<?=htmlspecialchars($user->username);?>" class="text-primary-500 hover:underline">nusocial.com/<?php echo htmlspecialchars($user->username); ?></a>
+                    <a href="/profile?user_id=<?=htmlspecialchars($user->id);?>" class="text-primary-500 hover:underline">localhost/profile?user_id=<?php echo htmlspecialchars($user->id); ?></a>
                 </div>
             </div>
             
