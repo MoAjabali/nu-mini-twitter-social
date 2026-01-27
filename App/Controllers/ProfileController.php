@@ -7,10 +7,12 @@ use App\Core\Session;
 class ProfileController extends Controller {
     private $userModel;
     private $postModel;
+    private $followModel;
 
     public function __construct() {
         $this->userModel = $this->model('User');
         $this->postModel = $this->model('Post');
+        $this->followModel = $this->model('Follow');
     }
 
     public function index() {
@@ -29,7 +31,25 @@ class ProfileController extends Controller {
 
         $posts = $this->postModel->getByUserId($profileId, $currentUserId);
         
-        $this->view('profile/profile', ['user' => $user, 'posts' => $posts]);
+        // Follow data
+        $followerCount = $this->followModel->countFollowers($profileId);
+        $followingCount = $this->followModel->countFollowings($profileId);
+        $isFollowing = false;
+        
+        if ($profileId != $currentUserId) {
+            $isFollowing = $this->followModel->isFollow([
+                'following_id' => $profileId,
+                'follower_id' => $currentUserId
+            ]);
+        }
+        
+        $this->view('profile/profile', [
+            'user' => $user, 
+            'posts' => $posts,
+            'followerCount' => $followerCount,
+            'followingCount' => $followingCount,
+            'isFollowing' => $isFollowing
+        ]);
     }
 
     public function edit() {

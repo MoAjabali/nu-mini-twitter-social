@@ -24,6 +24,7 @@ try {
     // 1. مسح البيانات الموجودة
     $pdo->exec("SET FOREIGN_KEY_CHECKS = 0");
     $pdo->exec("TRUNCATE TABLE likes");
+    $pdo->exec("TRUNCATE TABLE follows");
     $pdo->exec("TRUNCATE TABLE comments");
     $pdo->exec("TRUNCATE TABLE posts");
     $pdo->exec("TRUNCATE TABLE users");
@@ -167,7 +168,39 @@ try {
     }
     echo "✅ Created " . count($likes) . " sample likes.\n";
 
-    // 6. عرض ملخص
+    // 5. إضافة متابعين تجريبي
+    $stmt = $pdo->prepare("INSERT INTO follows (follower_id, following_id) VALUES (?, ?)");
+    
+    // إعجابات متنوعة
+    $follow = [
+        [$userIds[0], $userIds[2]],  // Ahmed likes Sarah's intro
+        [$userIds[1], $userIds[0]],  // Sarah likes Ahmed's welcome
+        [$userIds[2], $userIds[0]],  // Mohamed likes Ahmed's welcome
+        [$userIds[2], $userIds[3]],  // Mohamed likes PHP post
+        [$userIds[2], $userIds[2]],  // Mohamed likes Sarah's intro
+        [$userIds[3], $userIds[4]],  // Nora likes coffee meetup
+        [$userIds[3], $userIds[2]],  // Nora likes AI article
+        [$userIds[4], $userIds[3]],  // Faisal likes coding assignment
+        [$userIds[4], $userIds[1]],  // Faisal likes Laravel post
+        [$userIds[0], $userIds[4]],  // Ahmed likes weekend plans
+        [$userIds[1], $userIds[3]],  // Sarah likes programming language post
+        [$userIds[4], $userIds[2]],  // Faisal likes Sarah's intro
+        [$userIds[3], $userIds[1]],  // Nora likes PHP post
+    ];
+
+    foreach ($likes as $like) {
+        try {
+            $stmt->execute($like);
+        } catch (PDOException $e) {
+            // تجاهل الأخطاء إذا كانت المتباعة مكررة
+            if ($e->getCode() != 23000) { // ليس خطأ duplicate
+                throw $e;
+            }
+        }
+    }
+    echo "✅ Created " . count($follow) . " sample follow.\n";
+
+    // 7. عرض ملخص
     echo "\n📊 Database Summary:\n";
     echo "===================\n";
     
@@ -175,11 +208,13 @@ try {
     $postsCount = $pdo->query("SELECT COUNT(*) FROM posts")->fetchColumn();
     $commentsCount = $pdo->query("SELECT COUNT(*) FROM comments")->fetchColumn();
     $likesCount = $pdo->query("SELECT COUNT(*) FROM likes")->fetchColumn();
+    $followsCount = $pdo->query("SELECT COUNT(*) FROM follows")->fetchColumn();
     
     echo "Users: " . $usersCount . "\n";
     echo "Posts: " . $postsCount . "\n";
     echo "Comments: " . $commentsCount . "\n";
     echo "Likes: " . $likesCount . "\n";
+    echo "Follows: " . $followsCount . "\n";
     
     // عرض مثال لتعليقات مع أسماء المستخدمين
     echo "\n📝 Sample Comments with Users:\n";
