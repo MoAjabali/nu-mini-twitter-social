@@ -33,6 +33,7 @@ try {
     $pdo->exec("SET FOREIGN_KEY_CHECKS = 0");
     $pdo->exec("DROP TABLE IF EXISTS comments");
     $pdo->exec("DROP TABLE IF EXISTS likes");
+    $pdo->exec("DROP TABLE IF EXISTS follows");
     $pdo->exec("DROP TABLE IF EXISTS posts");
     $pdo->exec("DROP TABLE IF EXISTS users");
     $pdo->exec("SET FOREIGN_KEY_CHECKS = 1");
@@ -95,6 +96,20 @@ try {
     )";
     $pdo->exec($sqlLikes);
     echo "Table 'likes' created.\n";
+
+    // 8. إنشاء جدول متابعين (Likes)
+    echo "Creating 'follows' table...\n";
+    $sqlLikes = "CREATE TABLE IF NOT EXISTS follows (
+        follower_id INT NOT NULL,
+        following_id  INT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (follower_id, following_id ),
+        FOREIGN KEY (follower_id) REFERENCES users(id) ON DELETE CASCADE,
+        FOREIGN KEY (following_id ) REFERENCES users(id) ON DELETE CASCADE
+    )";
+
+    $pdo->exec($sqlLikes);
+    echo "Table 'follows' created.\n";
 
     echo "\n✅ Database setup completed successfully!\n";
     echo "✅ Tables created: users, posts, comments, likes\n";
