@@ -18,17 +18,17 @@ renderSide();
 
     <!-- Profile Info -->
     <div class="relative">
-        <div class="h-48 bg-gradient-to-r from-primary-400 to-primary-600 relative overflow-hidden">
+        <div class="h-32 md:h-48 bg-gradient-to-r from-primary-400 to-primary-600 relative overflow-hidden">
             <div class="absolute inset-0 opacity-20">
                 <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                     <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white"></path>
                 </svg>
             </div>
         </div>
-        <div class="px-6 pb-6">
-            <div class="relative flex justify-between items-end -mt-16 mb-6">
-                <div class="w-32 h-32 bg-white p-1 rounded-[2.5rem] shadow-xl">
-                    <div class="w-full h-full bg-gray-100 rounded-[2.2rem] flex items-center justify-center text-gray-400 overflow-hidden">
+        <div class="px-4 md:px-6 pb-6">
+            <div class="relative flex justify-between items-end -mt-12 md:-mt-16 mb-6">
+                <div class="w-24 h-24 md:w-32 md:h-32 bg-white p-1 rounded-[2rem] md:rounded-[2.5rem] shadow-xl">
+                    <div class="w-full h-full bg-gray-100 rounded-[1.8rem] md:rounded-[2.2rem] flex items-center justify-center text-gray-400 overflow-hidden">
                         <?php if ($user->profile_image): ?>
                             <img src="<?php echo Path::url($user->profile_image); ?>" class="w-full h-full object-cover">
                         <?php else: ?>
@@ -140,11 +140,16 @@ renderSide();
                                     <button class="p-2 rounded-xl hover:bg-gray-100 hover:text-gray-600 transition-colors"><i class="fa-solid fa-share-nodes"></i></button>
                                 </div> -->
                                 <?php if ($post->user_id == $_SESSION['user_id']): ?>
-                                    <div class=" border-t border-white/20 flex justify-end">
-                                        <button onclick="editPost(<?php echo $post->id; ?>, '<?php echo addslashes(htmlspecialchars($post->content)); ?>')" 
+                                    <div class="border-t border-white/20 flex justify-end space-x-2">
+                                        <button onclick="openEditModal(<?php echo $post->id; ?>, '<?php echo addslashes(htmlspecialchars($post->content)); ?>')" 
                                             class="flex items-center space-x-2 px-4 py-2 rounded-xl text-primary-600 hover:bg-primary-50 transition-colors font-semibold text-sm">
                                             <i class="fa-regular fa-pen-to-square"></i>
-                                            <span>Edit Post</span>
+                                            <span>Edit</span>
+                                        </button>
+                                        <button onclick="openDeleteModal(<?php echo $post->id; ?>)" 
+                                            class="flex items-center space-x-2 px-4 py-2 rounded-xl text-red-600 hover:bg-red-50 transition-colors font-semibold text-sm">
+                                            <i class="fa-regular fa-trash-can"></i>
+                                            <span>Delete</span>
                                         </button>
                                     </div>
                                 <?php endif; ?>

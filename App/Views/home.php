@@ -6,9 +6,17 @@ renderSide();
 ?>
 
 <!--  -->
-<div class="glass rounded-3xl overflow-hidden mb-6">
-    <div class="px-6 py-4 border-b border-white/30 flex items-center justify-between">
-        <h2 class="text-xl font-bold text-gray-800">Home</h2>
+<div class="space-y-4 md:space-y-6">
+    <!-- Mobile Header -->
+    <div class="md:hidden flex items-center justify-between px-4 py-3 glass rounded-2xl mb-4">
+        <h1 class="text-xl font-bold text-gray-800">Home</h1>
+        <img src='/images/hastage-long-Logo.svg' class="w-28">
+        <!-- <div class="w-10"></div> -->
+    </div>
+
+    <div class="glass rounded-3xl overflow-hidden mb-6">
+        <div class="px-6 py-4 border-b border-white/30 flex items-center justify-between">
+            <h2 class="text-xl font-bold text-gray-800">Home</h2>
         <div class="flex space-x-2">
             <button class="w-8 h-8 rounded-full hover:bg-white/50 flex items-center justify-center text-gray-500 transition-colors">
                 <!-- <i class="fa-solid fa-wand-sparkles"></i> -->
@@ -116,11 +124,16 @@ renderSide();
                                 <button class="p-2 rounded-xl hover:bg-gray-100 hover:text-gray-600 transition-colors"><i class="fa-solid fa-share-nodes"></i></button>
                             </div> -->
                             <?php if ($post->user_id == $_SESSION['user_id']): ?>
-                                <div class=" border-t border-white/20 flex justify-end">
-                                    <button onclick="editPost(<?php echo $post->id; ?>, '<?php echo addslashes(htmlspecialchars($post->content)); ?>')" 
+                                <div class="border-t border-white/20 flex justify-end space-x-2">
+                                    <button onclick="openEditModal(<?php echo $post->id; ?>, '<?php echo addslashes(htmlspecialchars($post->content)); ?>')" 
                                         class="flex items-center space-x-2 px-4 py-2 rounded-xl text-primary-600 hover:bg-primary-50 transition-colors font-semibold text-sm">
                                         <i class="fa-regular fa-pen-to-square"></i>
-                                        <span>Edit Post</span>
+                                        <span>Edit</span>
+                                    </button>
+                                    <button onclick="openDeleteModal(<?php echo $post->id; ?>)" 
+                                        class="flex items-center space-x-2 px-4 py-2 rounded-xl text-red-600 hover:bg-red-50 transition-colors font-semibold text-sm">
+                                        <i class="fa-regular fa-trash-can"></i>
+                                        <span>Delete</span>
                                     </button>
                                 </div>
                             <?php endif; ?>

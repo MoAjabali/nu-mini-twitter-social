@@ -18,12 +18,12 @@ renderSide();
     <div class="p-8">
         <?php if (isset($error)): ?>
             <div class="p-4 mb-6 text-sm text-red-600 bg-red-50/50 border border-red-200 rounded-2xl flex items-center space-x-3">
-                <i class="fa-solid fa-circle-exclamation text-lg"></i>
-                <ul>                
+                <i class="fa-solid fa-circle-exclamation text-lg mr-4"></i>
+                <u class="list-disc">                
                     <?php foreach ($error as $key => $err):?>
                         <li><span><?php echo htmlspecialchars($err); ?></span></li>
                     <?php endforeach; ?>
-                </ul>
+                </u>
             </div>
         <?php endif; ?>
 
