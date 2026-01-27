@@ -21,6 +21,7 @@ class Post {
                 u.username,
                 u.profile_image,
                 (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id) as likes_count,
+                (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.id) as comments_count,
                 (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id AND l.user_id = ?) as liked_by_me
             FROM posts p
             JOIN users u ON p.user_id = u.id
@@ -39,7 +40,9 @@ class Post {
                 p.content, 
                 p.created_at, 
                 u.username,
+                u.profile_image,
                 (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id) as likes_count,
+                (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.id) as comments_count,
                 (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id AND l.user_id = ?) as liked_by_me
             FROM posts p
             JOIN users u ON p.user_id = u.id
@@ -82,6 +85,25 @@ class Post {
 
         $stmt = $this->db->prepare("DELETE FROM posts WHERE id = ?");
         return $stmt->execute([$postId]);
+    }
+
+    public function getById($postId) {
+        $stmt = $this->db->prepare("
+            SELECT 
+                p.id, 
+                p.user_id, 
+                p.content, 
+                p.created_at, 
+                u.username,
+                u.profile_image,
+                (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id) as likes_count,
+                (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.id) as comments_count
+            FROM posts p
+            JOIN users u ON p.user_id = u.id
+            WHERE p.id = :post_id 
+        ");
+        $stmt->execute(["post_id" => $postId]);
+        return $stmt->fetch();
     }
 
     public function toggleLike($userId, $postId) {

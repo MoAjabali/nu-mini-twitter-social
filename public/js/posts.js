@@ -1,6 +1,6 @@
 /**
  * Post Management JavaScript
- * Handles custom modals for editing and deleting posts
+ * Handles custom modals for editing and deleting posts and comments
  */
 
 function openEditModal(id, content) {
@@ -21,6 +21,31 @@ function openEditModal(id, content) {
 function openDeleteModal(id) {
     const modal = document.getElementById('deletePostModal');
     const idInput = document.getElementById('deletePostId');
+    
+    idInput.value = id;
+    
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+
+function openEditCommentModal(id, content) {
+    const modal = document.getElementById('editCommentModal');
+    const textarea = document.getElementById('editCommentContent');
+    const idInput = document.getElementById('editCommentId');
+    
+    idInput.value = id;
+    textarea.value = content;
+    
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    
+    // Focus textarea
+    setTimeout(() => textarea.focus(), 100);
+}
+
+function openDeleteCommentModal(id) {
+    const modal = document.getElementById('deleteCommentModal');
+    const idInput = document.getElementById('deleteCommentId');
     
     idInput.value = id;
     
