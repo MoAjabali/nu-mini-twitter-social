@@ -62,4 +62,4 @@
 </head>
 <body class="text-gray-900 antialiased">
 <div class="app-container min-h-screen flex justify-center py-4 px-2 md:py-8 md:px-4">
-    <div class="flex w-full max-w-7xl gap-6">
+    <div class="flex w-full gap-6 flex-col md:flex-row justify-center">

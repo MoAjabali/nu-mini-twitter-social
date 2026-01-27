@@ -6,9 +6,17 @@ renderSide();
 ?>
 
 <!--  -->
-<div class="glass rounded-3xl overflow-hidden mb-6">
-    <div class="px-6 py-4 border-b border-white/30 flex items-center justify-between">
-        <h2 class="text-xl font-bold text-gray-800">Home</h2>
+<div class="space-y-4 md:space-y-6">
+    <!-- Mobile Header -->
+    <div class="md:hidden flex items-center justify-between px-4 py-3 glass rounded-2xl mb-4">
+        <h1 class="text-xl font-bold text-gray-800">Home</h1>
+        <img src='/images/hastage-long-Logo.svg' class="w-28">
+        <!-- <div class="w-10"></div> -->
+    </div>
+
+    <div class="glass rounded-3xl overflow-hidden mb-6">
+        <div class="px-6 py-4 border-b border-white/30 flex items-center justify-between">
+            <h2 class="text-xl font-bold text-gray-800">Home</h2>
         <div class="flex space-x-2">
             <button class="w-8 h-8 rounded-full hover:bg-white/50 flex items-center justify-center text-gray-500 transition-colors">
                 <!-- <i class="fa-solid fa-wand-sparkles"></i> -->

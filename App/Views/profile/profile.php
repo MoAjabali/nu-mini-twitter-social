@@ -18,17 +18,17 @@ renderSide();
 
     <!-- Profile Info -->
     <div class="relative">
-        <div class="h-48 bg-gradient-to-r from-primary-400 to-primary-600 relative overflow-hidden">
+        <div class="h-32 md:h-48 bg-gradient-to-r from-primary-400 to-primary-600 relative overflow-hidden">
             <div class="absolute inset-0 opacity-20">
                 <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                     <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white"></path>
                 </svg>
             </div>
         </div>
-        <div class="px-6 pb-6">
-            <div class="relative flex justify-between items-end -mt-16 mb-6">
-                <div class="w-32 h-32 bg-white p-1 rounded-[2.5rem] shadow-xl">
-                    <div class="w-full h-full bg-gray-100 rounded-[2.2rem] flex items-center justify-center text-gray-400 overflow-hidden">
+        <div class="px-4 md:px-6 pb-6">
+            <div class="relative flex justify-between items-end -mt-12 md:-mt-16 mb-6">
+                <div class="w-24 h-24 md:w-32 md:h-32 bg-white p-1 rounded-[2rem] md:rounded-[2.5rem] shadow-xl">
+                    <div class="w-full h-full bg-gray-100 rounded-[1.8rem] md:rounded-[2.2rem] flex items-center justify-center text-gray-400 overflow-hidden">
                         <?php if ($user->profile_image): ?>
                             <img src="<?php echo Path::url($user->profile_image); ?>" class="w-full h-full object-cover">
                         <?php else: ?>

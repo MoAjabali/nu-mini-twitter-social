@@ -1,4 +1,6 @@
             </main>
+            <!-- Mobile Bottom Nav Spacer -->
+            <div class="h-20 md:hidden"></div>
         </div>
 
         <!-- Edit Post Modal -->
