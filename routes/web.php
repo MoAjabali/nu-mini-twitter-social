@@ -29,5 +29,10 @@ $router->post('store_comment', "CommentController@store");
 $router->post('delete_comment', "CommentController@delete");
 $router->post('update_comment', "CommentController@update");
 
+// Follow Routes
+$router->get('follow', 'FollowController@follow');
+$router->get('unfollow', 'FollowController@unFollow');
+$router->get('followers', 'FollowController@followers');
+$router->get('following', 'FollowController@following');
 
 return $router;
