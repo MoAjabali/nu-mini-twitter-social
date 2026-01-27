@@ -94,18 +94,13 @@ renderSide();
                             <?php echo nl2br(htmlspecialchars($post->content)); ?>
                         </div>
                         <div class="mt-4 flex items-center justify-start gap-4 max-w-md text-gray-400">
-                            <!-- <button class="flex items-center space-x-2 hover:text-primary-500 transition-colors group/btn">
+                            <a href="<?php echo Path::url('comments?post_id=' . $post->id); ?>" 
+                                class="flex items-center space-x-2 transition-colors group/btn hover:text-primary-500">
                                 <div class="p-2 rounded-xl group-hover/btn:bg-primary-50">
                                     <i class="fa-regular fa-comment"></i>
                                 </div>
-                                <span class="text-sm font-medium">24</span>
-                            </button> -->
-                            <!-- <button class="flex items-center space-x-2 hover:text-green-500 transition-colors group/btn">
-                                <div class="p-2 rounded-xl group-hover/btn:bg-green-50">
-                                    <i class="fa-solid fa-retweet"></i>
-                                </div>
-                                <span class="text-sm font-medium">12</span>
-                            </button> -->
+                                <span class="text-sm font-medium"><?php echo $post->comments_count; ?></span>
+                            </a>
                             <a href="<?php echo Path::url('like_post?id=' . $post->id); ?>" 
                                 class="flex items-center space-x-2 transition-colors group/btn <?php echo $post->liked_by_me ? 'text-rose-500' : 'hover:text-rose-500'; ?>">
                                 <div class="p-2 rounded-xl group-hover/btn:bg-rose-50">
