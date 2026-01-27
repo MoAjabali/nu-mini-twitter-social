@@ -23,4 +23,11 @@ $router->get('profile', 'ProfileController@index');
 $router->get('profile/edit', 'ProfileController@edit');
 $router->post('profile/update', 'ProfileController@update');
 
+// comment Routes
+$router->get('comments', "CommentController@index");
+$router->post('store_comment', "CommentController@store");
+$router->post('delete_comment', "CommentController@delete");
+$router->post('update_comment', "CommentController@update");
+
+
 return $router;
