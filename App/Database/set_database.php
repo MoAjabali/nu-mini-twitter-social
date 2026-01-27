@@ -31,6 +31,7 @@ try {
     // مسح الجداول القديمة لضمان تحديث الهيكل
     echo "Dropping old tables...\n";
     $pdo->exec("SET FOREIGN_KEY_CHECKS = 0");
+    $pdo->exec("DROP TABLE IF EXISTS comments");
     $pdo->exec("DROP TABLE IF EXISTS likes");
     $pdo->exec("DROP TABLE IF EXISTS posts");
     $pdo->exec("DROP TABLE IF EXISTS users");
@@ -65,7 +66,24 @@ try {
     $pdo->exec($sqlPosts);
     echo "Table 'posts' created.\n";
 
-    // 6. إنشاء جدول الإعجابات (Likes)
+    // 6. إنشاء جدول التعليقات (Comments)
+    echo "Creating 'comments' table...\n";
+    $sqlComments = "CREATE TABLE IF NOT EXISTS comments (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        user_id INT NOT NULL,
+        post_id INT NOT NULL,
+        content TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+        FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+        INDEX idx_post_id (post_id),
+        INDEX idx_user_id (user_id),
+        INDEX idx_created_at (created_at)
+    )";
+    $pdo->exec($sqlComments);
+    echo "Table 'comments' created.\n";
+
+    // 7. إنشاء جدول الإعجابات (Likes)
     echo "Creating 'likes' table...\n";
     $sqlLikes = "CREATE TABLE IF NOT EXISTS likes (
         user_id INT NOT NULL,
@@ -78,9 +96,10 @@ try {
     $pdo->exec($sqlLikes);
     echo "Table 'likes' created.\n";
 
-    echo "\nDatabase setup completed successfully!\n";
+    echo "\n✅ Database setup completed successfully!\n";
+    echo "✅ Tables created: users, posts, comments, likes\n";
 
 } catch (PDOException $e) {
-    die("DB Setup Error: " . $e->getMessage());
+    die("❌ DB Setup Error: " . $e->getMessage());
 }
 ?>

@@ -35,8 +35,14 @@ nu-social/
 1. **Database Setup**:
    - Ensure you have a MySQL server running (e.g., via XAMPP).
    - Configure your database credentials in `config/database.php`.
-   - Run the setup script: `php App/Database/set_database.php`.
-   - (Optional) Seed the database with sample data: `php App/Database/seed_database.php`.
+   - Run the setup script: 
+   ```php
+   php App/Database/set_database.php
+   ```
+   - (Optional) Seed the database with sample data: 
+   ```php
+   php App/Database/seed_database.php
+   ```
 
 2. **Web Server**:
    - Point your web server to the project root.
