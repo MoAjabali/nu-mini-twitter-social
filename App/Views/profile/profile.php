@@ -40,6 +40,17 @@ renderSide();
                     <a href="<?php echo Path::url('profile/edit'); ?>" class="px-6 py-2.5 glass border-primary-200 text-primary-600 font-bold rounded-2xl hover:bg-primary-500 hover:text-white transition-all duration-300 shadow-sm">
                         Edit profile
                     </a>
+                <?php else: ?>
+                    <?php if ($isFollowing): ?>
+                        <a href="<?php echo Path::url('unfollow?user_id=' . $user->id); ?>" class="px-6 py-2.5 bg-gray-200 text-gray-700 font-bold rounded-2xl hover:bg-red-500 hover:text-white transition-all duration-300 shadow-sm group">
+                            <span class="group-hover:hidden">Following</span>
+                            <span class="hidden group-hover:inline">Unfollow</span>
+                        </a>
+                    <?php else: ?>
+                        <a href="<?php echo Path::url('follow?user_id=' . $user->id); ?>" class="px-8 py-2.5 bg-primary-500 text-white font-bold rounded-2xl hover:bg-primary-600 transition-all duration-300 shadow-lg shadow-primary-500/30">
+                            Follow
+                        </a>
+                    <?php endif; ?>
                 <?php endif; ?>
             </div>
             
@@ -66,8 +77,14 @@ renderSide();
             </div>
             
             <div class="mt-6 flex space-x-6">
-                <!-- <div class="hover:bg-white/40 p-2 rounded-xl transition-colors cursor-pointer"><span class="font-bold text-gray-800">128</span> <span class="text-gray-500">Following</span></div>
-                <div class="hover:bg-white/40 p-2 rounded-xl transition-colors cursor-pointer"><span class="font-bold text-gray-800">1.5k</span> <span class="text-gray-500">Followers</span></div> -->
+                <a href="<?php echo Path::url('following?user_id=' . $user->id); ?>" class="hover:bg-white/40 p-2 rounded-xl transition-colors cursor-pointer">
+                    <span class="font-bold text-gray-800"><?php echo $followingCount; ?></span> 
+                    <span class="text-gray-500">Following</span>
+                </a>
+                <a href="<?php echo Path::url('followers?user_id=' . $user->id); ?>" class="hover:bg-white/40 p-2 rounded-xl transition-colors cursor-pointer">
+                    <span class="font-bold text-gray-800"><?php echo $followerCount; ?></span> 
+                    <span class="text-gray-500">Followers</span>
+                </a>
             </div>
         </div>
         
