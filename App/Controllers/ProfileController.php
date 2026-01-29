@@ -155,6 +155,12 @@ class ProfileController extends Controller {
                 if (!is_dir($uploadDir)) {
                     mkdir($uploadDir, 0777, true);
                 }
+                
+                $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+                if (!in_array(strtolower(pathinfo($_FILES['profile_image']['name'], PATHINFO_EXTENSION)), $allowedExtensions)) {
+                    $error[] = "Invalid image format. Only " . implode(', ', $allowedExtensions) . " are allowed.";
+                }
+
 
                 $fileExtension = pathinfo($_FILES['profile_image']['name'], PATHINFO_EXTENSION);
                 $fileName = 'profile_' . $currentUserId . '_' . time() . '.' . $fileExtension;
