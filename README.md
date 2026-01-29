@@ -57,4 +57,4 @@ nu-social/
 - **Path Helper**: Centralized management of URLs and file paths to ensure consistency across environments.
 
 ---
-Built with ❤️ for professional PHP development.
+Built with ❤️ for Mohammed Al-Jabali.
